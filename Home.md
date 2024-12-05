@@ -1,0 +1,7 @@
+# Documentation
+
+## Scripts
+* [Colour selected pixels](https://github.com/ZodmanPerth/aseprite-scripts/wiki/scripts/colour-selected-pixels.md)
+
+## Modules
+* 
