@@ -1,6 +1,6 @@
 # Selection Extensions Module
 
-Contains functions for working with selections in Aseprite.
+Contains functions for working with selections in Aseprite scripts.
 
 
 
@@ -10,7 +10,7 @@ Contains functions for working with selections in Aseprite.
 <br></br>
 # Functions
 
-The following functions are available in the binding module:
+The following functions are available in this module:
 
 <br></br>
 ## iterateSelection

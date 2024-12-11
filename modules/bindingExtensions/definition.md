@@ -1,6 +1,7 @@
 # Binding Extensions Module
 
-Contains functions for binding two UI controls together.  These binding functions are used to simplify dialog development by hiding code that ensures pairs of controls stay in sync without polluting the main script.
+Contains functions for binding two UI controls together in Aseprite scripts.  
+These binding functions are used to simplify dialog development by hiding code that ensures pairs of controls stay in sync without polluting the main script.
 
 
 
@@ -19,7 +20,7 @@ Contains functions for binding two UI controls together.  These binding function
 <br></br>
 # Functions
 
-The following functions are available in the binding module:
+The following functions are available in this module:
 
 <br></br>
 ## dialogBinding
