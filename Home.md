@@ -5,3 +5,4 @@
 
 ## Modules
 * [Custom Widgets](modules/customWidgets/definition.md)
+* [Binding Extensions](modules/bindingExtensions/definition.md)
