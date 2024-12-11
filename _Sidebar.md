@@ -1,9 +1,7 @@
-# Documentation
-
-## Scripts
+### Scripts
 * [Colour selected pixels](scripts/colour-selected-pixels.md)
 
-## Modules
+### Modules
 * [Binding Extensions](modules/bindingExtensions/definition.md)
   * [Functions](modules/bindingExtensions/definition.md/#functions)
     * [dialogBinding](modules/bindingExtensions/definition.md/#dialogbinding)
@@ -46,7 +44,7 @@
     * [printPoint](modules/stringExtensions/definition.md/#printpoint)
     * [trim](modules/stringExtensions/definition.md/#trim)
 
-  ## Functions
+  ### Functions
     * [clamp](modules/luaExtensions/definition.md/#clamp)
     * [concatWithCommas](modules/stringExtensions/definition.md/#concatwithcommas)
     * [concatWithSeparator](modules/stringExtensions/definition.md/#concatwithseparator)

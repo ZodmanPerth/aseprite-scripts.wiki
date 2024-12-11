@@ -1,5 +1,7 @@
 # Documentation
 
+This wiki contains the documentation of the scripts and modules in this repo.
+
 ## Scripts
 * [Colour selected pixels](scripts/colour-selected-pixels.md)
 
