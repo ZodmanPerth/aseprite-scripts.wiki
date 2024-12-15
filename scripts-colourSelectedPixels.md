@@ -1,6 +1,6 @@
 # Colour selected pixels
 
-Provides a dialog for the user to set/adjust the RGBA colour channels of selected pixels on an image.  It was developed mainly as a working example of the RGBA custom widget in the [custom widget module](modules-customWidgets-definition.md).
+Provides a dialog for the user to set/adjust the RGBA colour channels of selected pixels on an image.  It was developed mainly as a working example of the RGBA custom widget in the [custom widget module](https://github.com/ZodmanPerth/aseprite-scripts/wiki/modules-customWidgets-definition).
 
 <br></br>
 # Features
@@ -37,4 +37,4 @@ Add widgets to the canvas using the "add.." functions.  Each has their own param
 <br></br>
 # Dialog data
 Aseprite's `dialog.data` has an issue that prevents adding the state of custom widgets to it in a usable manner
-(see [Issue #4707](https://github.com/aseprite/aseprite/issues/4707)).  Call [`customWidgets.getDialogData()`](modules-customWidgets-functions.md/#dialog-data) in the to get a table that includes both the Aseprite `dialog.data` and the data from this module.
+(see [Issue #4707](https://github.com/aseprite/aseprite/issues/4707)).  Call [`customWidgets.getDialogData()`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/modules-customWidgets-functions/#dialog-data) in the to get a table that includes both the Aseprite `dialog.data` and the data from this module.
