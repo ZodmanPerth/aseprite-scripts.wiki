@@ -1,7 +1,7 @@
-# Description
-
 Provides a dialog for the user to set/adjust the RGBA colour channels of selected pixels on an image.
 It was developed mainly as a working example of the RGBA custom widget in the [custom widget module](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module).
+
+
 
 <br></br>
 # Features
