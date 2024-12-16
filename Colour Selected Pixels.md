@@ -15,7 +15,7 @@ It was developed mainly as a working example of the RGBA custom widget in the [c
 
 ### Demo
 
- <img src="assets/screenshots/colour-selected-pixels/demo.gif?v2024-12-08" width=50% >
+ <img src="assets/screenshots/colour-selected-pixels/demo.gif?v2024-12-08" width=50% alt="demo of the features of the script" >
 
 
 
@@ -30,7 +30,7 @@ Add widgets to the canvas using the "add.." functions.  Each has their own param
 
 ### Demo
 
-<img src="assets/screenshots/colour-selected-pixels/tooltips.gif?v2024-12-08" width=50% >
+<img src="assets/screenshots/colour-selected-pixels/tooltips.gif?v2024-12-08" width=50% alt="demo of the tooltips feature" >
 
 
 
