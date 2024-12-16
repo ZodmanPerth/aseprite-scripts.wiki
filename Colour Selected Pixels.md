@@ -1,6 +1,6 @@
 <style>
   img {
-    max-width: 36em;
+    max-width: 36em !important;
   }
 </style>
 
