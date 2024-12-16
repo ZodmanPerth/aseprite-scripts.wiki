@@ -1,3 +1,9 @@
+<style>
+  img {
+    max-width: 36em;
+  }
+</style>
+
 # Description
 
 Provides a dialog for the user to set/adjust the RGBA colour channels of selected pixels on an image.
@@ -15,8 +21,8 @@ It was developed mainly as a working example of the RGBA custom widget in the [c
 
 ### Demo
 
-<img src="assets/screenshots/colour-selected-pixels/demo.gif?v2024-12-08" width=50% >
-
+ <!-- <img src="assets/screenshots/colour-selected-pixels/demo.gif?v2024-12-08" > -->
+![demo](assets/screenshots/colour-selected-pixels/demo.gif?v2024-12-08)
 
 
 
@@ -31,7 +37,8 @@ Add widgets to the canvas using the "add.." functions.  Each has their own param
 
 ### Demo
 
-<img src="assets/screenshots/colour-selected-pixels/tooltips.gif?v2024-12-08" width=50% >
+<!-- <img src="assets/screenshots/colour-selected-pixels/tooltips.gif?v2024-12-08" > -->
+![demo](assets/screenshots/colour-selected-pixels/tooltips.gif?v2024-12-08)
 
 
 
