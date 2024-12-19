@@ -217,7 +217,7 @@ Apart from the functions that create widgets above, this module provides additio
 
 Gets the extended data of the dialog including the data for custom widgets.  
 `dialog.data` has an issue that prevents it to be used for this purpose with custom widgets.  
-See https://github.com/aseprite/aseprite/issues/4707.
+See [Aseprite issue 4707](https://github.com/aseprite/aseprite/issues/4707).
 
 ### Usage
 
