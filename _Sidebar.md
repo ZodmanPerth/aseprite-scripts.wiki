@@ -1,3 +1,5 @@
+### [Home](https://github.com/ZodmanPerth/aseprite-scripts/wiki)
+
 ### Scripts
 * [Colour selected pixels](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Colour-selected-pixels)
 

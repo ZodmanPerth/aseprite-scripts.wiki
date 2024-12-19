@@ -1,13 +1,21 @@
-# Widgets
+Adds custom widgets to a canvas on a dialog.  
+All widgets can have custom names.  In most cases the name is optional - if you don't provide a name one will be provided for you.
 
-All widgets can have custom names.  If you don't provide a name, one will be provided for you.
+<br></br>
+# Assumptions
 
-## Usage
+* expects a global Dialog `dialog` to be defined.
+* expects the custom widgets module `customWidgets` to be defined.
+
+
+<br></br>
+# Usage
 
 Widgets are painted on a custom canvas on the dialog.  You must consume the `onPaint`, `onMouseMove`, `onMouseDown`, and `onMouseUp` events of the canvas and call the corresponding functions on this module.
-You can use the `dialogBinding` function of the binding extensions module to bind these events for you.
+You can use the [`dialogBinding`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module#dialogbinding) function of the [binding extensions](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module) module to bind these events for you.
 
-Add widgets to the canvas using the "add.." functions.  Each has their own parameters.
+
+Add widgets to the canvas using the `add..` functions.  Each has their own parameters.
 
 `dialog.data` has an issue that prevents adding the state of custom widgets to it in a usable manner
 (see [Issue #4707](https://github.com/aseprite/aseprite/issues/4707) for issue description).
@@ -19,9 +27,31 @@ To get `dialog.data` that includes the data from this module, call `getDialogDat
 
 <br></br>
 ## Label
+
+### addLabel()
 Places text at a specified position on the canvas.  Returns a state table.
+
+### Usage
+
+```lua
+customWidgets.addLabel(text, x, y, [name])
+```
+
+| Argument | Description                                    |
+| -------- | ---------------------------------------------- |
+| text     | the text to write                              |
+| x        | the x position on the canvas to write the text |
+| y        | the y position on the canvas to write the text |
+| name     | (optional) the name of the label (for lookups) |
+|          |                                                |
+
+
+### Example
 ```lua
 customWidgets.addLabel("my label", 10, 20)
+```
+```lua
+customWidgets.addLabel("my label", 10, 20, "myLabel")
 ```
 
 
@@ -29,11 +59,20 @@ customWidgets.addLabel("my label", 10, 20)
 
 <br></br>
 ## Button
+
+### addButton()
+
+
 Adds a button with defined text, width,  and height at a position on the canvas.  Returns a state table.  
 Can be a normal button or a toggle button.  
 Can define tooltip(s) to display when the user hovers over the button.  
 Toggle buttons can have 2 tooltips (one for each toggle state).  
 Can set the `onClick` function.  
+
+### Usage
+```lua
+customWidgets.addButton(args)
+```
 
 ### Arguments
 
@@ -53,6 +92,7 @@ Can set the `onClick` function.
 | parentName  | The name of the parent control (if there is one)                                                           |
 | name        | The name of the button                                                                                     |
 | onclick     | The function to call when the button is clicked                                                            |
+|             |                                                                                                            |
 
 ### Examples
 
@@ -91,10 +131,18 @@ local toggleButton =  addButton
 
 <br></br>
 ## RGBA
-A cluster of 4 toggle buttons labelled "R", "G", "B", and "A" with an "operation" toggle
+
+### addRGBAWidget()
+
+Adds a cluster of 4 toggle buttons labelled "R", "G", "B", and "A" with an "operation" toggle
 button underneath.  Toggle state, tooltips, and text on toggle buttons can be preconfigured - use the
-functions `getRGBAToggleState()`, `getRGBATooltipText()`, and `getRGBAToggleText()` to get
-the default values that can be adjusted and passed into the function.
+functions [`getRGBAToggleState()`](#getrgbatogglestate), [`getRGBATooltipText()`](#getrgbatooltiptext), and [`getRGBAToggleText()`](#getrgbatoggletext) to get the default values that can be adjusted and passed into the function.
+
+### Usage
+
+```lua
+customWidgets.addRGBAWidget(name, x, y, toggleState, toggleText, tooltipText)
+```
 
 ### Arguments
 
@@ -108,8 +156,9 @@ the default values that can be adjusted and passed into the function.
 |             | "r", "g", "b", "a", and "operations".                                                 |
 |             | e.g. _`{ "toggle off text", "toggle on text" }`_                                      |
 | tooltipText | The text of a tooltip on the button                                                   |
+|             |                                                                                       |
 
-
+### Example
 ```lua
 local rgba = customWidgets.addRGBAWidget(rgbaWidgetName, 49, 15)
 ```
@@ -127,15 +176,31 @@ local rgba = customWidgets.addRGBAWidget(rgbaWidgetName, 49, 15, rgbaToggleState
 ```
 
 
+
+
 <br></br>
 ## Tooltip
+
+### addTooltip()
+
 A tooltip to display over custom widgets.  Only one tooltip can be displayed at a time.  
 Tooltips are currently only configurable as part of custom widgets.  
 A triangular notch on the tooltip is shown in the horizontal center pointing down.  
 The body of the tooltip will be moved horizontally to ensure the whole tooltip fits on the canvas if possible.
+The tooltip will hide once the mouse moves off the control, or after a short period of time.
 
+### Usage
 
+```lua
+customWidgets.addTooltip(text, x, y)
+```
 
+| Argument | Description                                           |
+| -------- | ----------------------------------------------------- |
+| text     | the text to write                                     |
+| x        | the x position on the canvas to the tooltip points to |
+| y        | the y position on the canvas to the tooltip points to |
+|          |                                                       |
 
 
 
@@ -146,21 +211,58 @@ The body of the tooltip will be moved horizontally to ensure the whole tooltip f
 Apart from the functions that create widgets above, this module provides additional functions.
 
 
+
+<br></br>
 ## getDialogData
+
 Gets the extended data of the dialog including the data for custom widgets.  
 `dialog.data` has an issue that prevents it to be used for this purpose with custom widgets.  
 See https://github.com/aseprite/aseprite/issues/4707.
 
+### Usage
+
+```lua
+customWidgets.getDialogData()
+```
+
+
+
+
+<br></br>
 ## getRGBAToggleState
+
 The default toggle state of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
 
+### Usage
+
+```lua
+customWidgets.getRGBAToggleState()
+```
+
+
+
+<br></br>
 ## getRGBAToggleText
+
 The default text of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
 
+### Usage
+
+```lua
+customWidgets.getRGBAToggleText()
+```
+
+
+
+<br></br>
 ## getRGBATooltipText
 The default tooltip text of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
 
+### Usage
 
+```lua
+customWidgets.getRGBATooltipText()
+```
 
 
 
@@ -170,17 +272,100 @@ The default tooltip text of an RGBA widget.  Can be used to create custom config
 <br></br>
 # Event handlers
 
-These event handlers must be called from the corresponding event handlers for the dialog canvas to which custom widgets have been added to.  Alternatively use the `dialogBinding` in the binding extensions module to simplify this process.
+These event handlers must be called from the corresponding event handlers for the dialog canvas to which custom widgets have been added to.  Alternatively use the [`dialogBinding`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module#dialogbinding) function of the [binding extensions](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module) module to simplify this process.
 
 
+
+<br></br>
 ## onPaint
 Call this from the onPaint event of the canvas that consumes custom widgets.
 
+### Usage
+```lua
+customWidgets.onPaint(ev, maxWidth, maxHeight)
+```
+
+| Argument  | Description                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------- |
+| ev        | the `GraphicsContext` parameter from the [`Canvas.onPaint`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
+| maxWidth  | the maximum width of the canvas                                                                                     |
+| maxHeight | the maximum height of the canvas                                                                                    |
+|           |                                                                                                                     |
+
+### Example
+```lua
+dialog:canvas {
+    onpaint = dialogBinding.onPaint,
+}
+```
+```lua
+dialog:canvas {
+    onpaint = function () customWidgets.onPaint(ev, gc.width, gc.height) end,
+}
+```
+
+
+<br></br>
 ## onMouseMove
 Call this from the onMouseMove event of the canvas that consumes custom widgets.
 
+### Usage
+```lua
+customWidgets.onMouseMove(ev)
+```
+
+| Argument | Description                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------- |
+| ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseMove`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
+|          |                                                                                                                     |
+
+### Example
+```lua
+dialog:canvas {
+    onmousemove = dialogBinding.onMouseMove,
+}
+```
+
+
+<br></br>
 ## onMouseDown
 Call this from the onMouseDown event of the canvas that consumes custom widgets.
 
+### Usage
+```lua
+customWidgets.onMouseDown(ev)
+```
+
+| Argument | Description                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------- |
+| ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseDown`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
+|          |                                                                                                                     |
+
+### Example
+```lua
+dialog:canvas {
+    onmousedown = dialogBinding.onMouseDown,
+}
+```
+
+
+<br></br>
 ## onMouseUp
 Call this from the onMouseUp event of the canvas that consumes custom widgets.
+
+### Usage
+```lua
+customWidgets.onMouseUp(ev)
+```
+
+| Argument | Description                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------- |
+| ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseUp`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
+|          |                                                                                                                     |
+
+### Example
+```lua
+dialog:canvas {
+    onmouseup = dialogBinding.onMouseUp,
+}
+```

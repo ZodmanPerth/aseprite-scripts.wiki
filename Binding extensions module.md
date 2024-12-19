@@ -28,13 +28,13 @@ The following functions are available in this module:
 Creates a binding between a canvas and a dialog and store the result table.
 When defining the canvas containing the customWidgets, hook the canvas events to the functions in the result table.
 
-### Example
-```lua
-bindingX = dofile("modules/bindingExtensions.lua")
-customWidgets = dofile("modules/customWidgets.lua")
+### Usage
 
+```lua
 local dialogBinding = bindingX.dialogBinding()
 ```
+
+### Example
 
 ```lua
 dialog:canvas {
@@ -59,13 +59,16 @@ Passing the name of the slider and number text box.
 When defining the slider on the Dialog, hook the `onchange` event to `onSliderChange` in the result table.  
 When defining the number text box on the Dialog, hook the `onchange` event to `onNumberChange` in the result table.
 
-### Example
+### Usage
 
 ```lua
 local sliderName = "slider"
 local numberName = "number"
 local sliderNumberBinding = bindingX.sliderNumberBinding(sliderName, numberName)
 ```
+
+### Example
+
 ```lua
 dialog:slider {
    ...
@@ -73,8 +76,7 @@ dialog:slider {
    onchange = function () sliderNumberBinding.onSliderChange() end,
    ...
 }
-```
-```lua
+
 dialog:number {
    ...
     id = numberName,
