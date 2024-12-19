@@ -1,4 +1,4 @@
-Adds custom widgets to a canvas on a dialog.  
+Allows adding custom widgets to a canvas on a dialog.  
 All widgets can have custom names.  In most cases the name is optional - if you don't provide a name one will be provided for you.
 
 <br></br>
