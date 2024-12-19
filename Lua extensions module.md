@@ -22,7 +22,6 @@ luaX.clamp(value, min, max)
 | value    | the value to clamp                                 |
 | min      | the lowest allowed value - the bottom of the range |
 | max      | the highest allowed value -  the top of the range  |
-|          |                                                    |
 
 ### Examples
 ```lua
@@ -36,13 +35,7 @@ print(luaX.clamp( 3,1,5)) -- prints "3"
 
 <br></br>
 ## ternary
-Returns either the `trueValue` or the `falseValue`, depending on the condition value.  
-
-> &nbsp;  
-> WARNING   
-> When providing expressions as the `trueValue` or `falseValue`, be aware that both will be evaluated regardless
-> of the value of the `condition`.  This will have negative performance impacts on your code.  
-> &nbsp;  
+Returns one of two values depending on the boolean value of a condition.  
 
 ### Usage 
 ```lua
@@ -54,8 +47,13 @@ luaX.ternary(condition, trueValue, falseValue)
 | condition  | an expression that evaluates to `true` or `false`             |
 | trueValue  | the value to return when the `condition` evaluates to `true`  |
 | falseValue | the value to return when the `condition` evaluates to `false` |
-|            |                                                               |
 
+
+> &nbsp;  
+> WARNING   
+> When providing expressions as the `trueValue` or `falseValue`, be aware that both will be evaluated regardless
+> of the value of the `condition`.  This will have negative performance impacts on your code.  
+> &nbsp;  
 
 ### Example
 ```lua

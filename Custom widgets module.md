@@ -43,7 +43,6 @@ customWidgets.addLabel(text, x, y, [name])
 | x        | the x position on the canvas to write the text |
 | y        | the y position on the canvas to write the text |
 | name     | (optional) the name of the label (for lookups) |
-|          |                                                |
 
 
 ### Example
@@ -92,7 +91,6 @@ customWidgets.addButton(args)
 | parentName  | The name of the parent control (if there is one)                                                           |
 | name        | The name of the button                                                                                     |
 | onclick     | The function to call when the button is clicked                                                            |
-|             |                                                                                                            |
 
 ### Examples
 
@@ -156,7 +154,6 @@ customWidgets.addRGBAWidget(name, x, y, toggleState, toggleText, tooltipText)
 |             | "r", "g", "b", "a", and "operations".                                                 |
 |             | e.g. _`{ "toggle off text", "toggle on text" }`_                                      |
 | tooltipText | The text of a tooltip on the button                                                   |
-|             |                                                                                       |
 
 ### Example
 ```lua
@@ -200,7 +197,6 @@ customWidgets.addTooltip(text, x, y)
 | text     | the text to write                                     |
 | x        | the x position on the canvas to the tooltip points to |
 | y        | the y position on the canvas to the tooltip points to |
-|          |                                                       |
 
 
 
@@ -290,7 +286,6 @@ customWidgets.onPaint(ev, maxWidth, maxHeight)
 | ev        | the `GraphicsContext` parameter from the [`Canvas.onPaint`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
 | maxWidth  | the maximum width of the canvas                                                                                     |
 | maxHeight | the maximum height of the canvas                                                                                    |
-|           |                                                                                                                     |
 
 ### Example
 ```lua
@@ -317,7 +312,6 @@ customWidgets.onMouseMove(ev)
 | Argument | Description                                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseMove`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
-|          |                                                                                                                     |
 
 ### Example
 ```lua
@@ -339,7 +333,6 @@ customWidgets.onMouseDown(ev)
 | Argument | Description                                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseDown`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
-|          |                                                                                                                     |
 
 ### Example
 ```lua
@@ -361,7 +354,6 @@ customWidgets.onMouseUp(ev)
 | Argument | Description                                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | ev       | the `GraphicsContext` parameter from the [`Canvas.onMouseUp`](https://www.aseprite.org/api/dialog#dialogcanvas) event |
-|          |                                                                                                                     |
 
 ### Example
 ```lua

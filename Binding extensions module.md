@@ -65,6 +65,12 @@ local numberName = "number"
 local sliderNumberBinding = bindingX.sliderNumberBinding(sliderName, numberName)
 ```
 
+| Argument   | Description                     |
+| ---------- | ------------------------------- |
+| sliderName | the name of the slider widget   |
+| numberName | the name of the number text box |
+
+
 ### Example
 
 ```lua
