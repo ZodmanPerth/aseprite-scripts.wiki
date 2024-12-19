@@ -51,6 +51,10 @@
     * [trim](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#trim)
 
 ### Functions
+* [addButton](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module#addButton)
+* [addLabel](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module#addLabel)
+* [addRGBAWidget](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module#addRGBAWidget)
+* [addTooltip](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module#addTooltip)
 * [clamp](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Lua-extensions-module#clamp)
 * [concatWithCommas](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#concatwithcommas)
 * [concatWithSeparator](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#concatwithseparator)
