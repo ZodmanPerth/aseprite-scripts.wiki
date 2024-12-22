@@ -1,6 +1,4 @@
-# String Extensions Module
-
-Contains functions for working with strings in Aseprite scripts.
+Functions for working with strings in Aseprite scripts.
 
 
 
@@ -10,7 +8,7 @@ Contains functions for working with strings in Aseprite scripts.
 <br></br>
 # Functions
 
-The following functions are available in this module:
+The functions provided by this module are listed below.
 
 
 
@@ -19,10 +17,21 @@ The following functions are available in this module:
 
 Returns all the passed strings concatenated together with "," as a separator.
 
+### Usage
+
+```lua
+stringX.concatWithCommas(...)
+```
+
+### Arguments
+
+One or more parameters that evaluate to a string.
+
 ### Example
 ```lua
 local someValue = "Carl"
-print(stringX.concatWithCommas("hello", someValue, 4.tostring())) -- prints "hello,Carl,4"
+print(stringX.concatWithCommas("hello", someValue, 4.tostring()))
+-- prints "hello,Carl,4"
 ```
 
 
@@ -33,10 +42,26 @@ print(stringX.concatWithCommas("hello", someValue, 4.tostring())) -- prints "hel
 
 Returns all the passed strings concatenated together with the first parameter as a separator.
 
+### Usage
+
+```lua
+stringX.concatWithSeparator(separator, ...)
+```
+
+### Arguments
+
+| Argument  | Description                                                                |
+| --------- | -------------------------------------------------------------------------- |
+| separator | a string that is used to separate the values of the parameters that follow |
+| ...       | One or more parameters that evaluate to a string                           |
+
+
+
 ### Example
 ```lua
 local someValue = "Carl"
-print(stringX.concatWithCommas("- ", someValue, "hello", 4.tostring())) -- prints "hello- Carl- 4"
+print(stringX.concatWithCommas("- ", someValue, "hello", 4.tostring()))
+-- prints "hello- Carl- 4"
 ```
 
 
@@ -50,6 +75,19 @@ embedded tables.
 Names are enclosed in square brackets, strings are enclosed in double quotes, and tables are
 enclosed in curly brackets.
 
+### Usage
+
+```lua
+stringX.dumpTable(o, [indentSize])
+```
+
+### Arguments
+
+| Argument   | Description                                       |
+| ---------- | ------------------------------------------------- |
+| o          | the table to dump as text                         |
+| indentSize | (optional) starting indent size (defaults to `0`) |
+
 ### Example
 ```lua
 local dialogData = customWidgets.getDialogData()
@@ -60,12 +98,23 @@ print(stringX.dumpTable(dialogData))
 
 <br></br>
 ## dumpColourRGBA
-Returns a string representing the red, green, blue, and alpha channels of the passed Colour.  
+Returns a string representing the red, green, blue, and alpha channels of the passed [`Colour`](https://www.aseprite.org/api/color#color).  
 Values are separated by commas.
+
+### Usage
+
+```lua
+stringX.dumpColourRGBA(colour)
+```
+
+### Arguments
+
+The [`Colour`](https://www.aseprite.org/api/color#color) to get the values of.
 
 ### Example
 ```lua
-print(stringX.dumpColourRGBA(Color(5,10,15,20))) -- prints "5,10,15,20"
+print(stringX.dumpColourRGBA(Color(5,10,15,20)))
+-- prints "5,10,15,20"
 ```
 
 
@@ -73,11 +122,22 @@ print(stringX.dumpColourRGBA(Color(5,10,15,20))) -- prints "5,10,15,20"
 <br></br>
 ## dumpColourRGBATable
 Returns a table containing the RGBA channels and the passed `Color` as properties.  
-You can use dumpTable() to print the resulting table.
+You can use [`dumpTable()`](#dumptable) to print the resulting table.
+
+### Usage
+
+```lua
+stringX.dumpTable(colour)
+```
+
+### Arguments
+
+The [`Colour`](https://www.aseprite.org/api/color#color) to get the values of.
 
 ### Example
 ```lua
-print(stringX.dumpTable(stringX.dumpColorRGBATable(Color(5,10,15,20)))) -- prints the table containing RGBA and colour value of the Color(5,10,15,20).
+print(stringX.dumpTable(stringX.dumpColorRGBATable(Color(5,10,15,20))))
+-- prints the table containing RGBA and colour value of the Color(5,10,15,20).
 ```
 
 
@@ -85,8 +145,18 @@ print(stringX.dumpTable(stringX.dumpColorRGBATable(Color(5,10,15,20)))) -- print
 <br></br>
 ## dumpPointRGBA
 Returns a string representing the red, green, blue, and alpha channels of the colour value of 
-the passed point.  
+the passed [`Point`](https://www.aseprite.org/api/point#point).  
 Values are separated by commas.
+
+### Usage
+
+```lua
+stringX.dumpPointRGBA(colour)
+```
+
+### Arguments
+
+The [`Colour`](https://www.aseprite.org/api/color#color) to get the values of.
 
 ### Example
 ```lua
@@ -97,7 +167,7 @@ print(stringX.dumpPointRGBA(Point(0,0))) -- prints the RGBA colours of the point
 
 <br></br>
 ## dumpPointRGBATable
-Returns a table containing the RGBA channels and the colour value of the point as properties.  
+Returns a table containing the RGBA channels and the colour value of the passed [`Point`](https://www.aseprite.org/api/point#point) as properties.  
 You can use `dumpTable` to print the resulting table.
 
 ### Example
@@ -109,26 +179,49 @@ print(stringX.dumpTable(stringX.dumpPointRGBATable(Point(0,0)))) -- prints the t
 
 <br></br>
 ## dumpPointPosition
-Returns the x and y coordinates of the passed point as a comma separated string.
+Returns the x and y coordinates of the passed [`Point`](https://www.aseprite.org/api/point#point) as a comma separated string.
+
+### Usage
+
+```lua
+stringX.dumpPointPosition(point)
+```
+
+### Arguments
+
+The [`Point`](https://www.aseprite.org/api/point#point) to get the coordinates of.
 
 ### Example
 ```lua
-print(stringX.dumpPointPosition(Point(0,0))) -- prints "0,0"
+print(stringX.dumpPointPosition(Point(0,0)))
+-- prints "0,0"
 ```
 
 
 
 <br></br>
 ## printPoint
-Prints the x and y coordinates of the passed point as a comma separated string.  
-Can be passed to selectionX.iterateSelection() to print the coordinates of all points in the current selection.
+A function that prints the x and y coordinates of the passed [`Point`](https://www.aseprite.org/api/point#point) as a comma separated string.  
+Can be passed to [`selectionX.iterateSelection()`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Selection-extensions-module#iterateSelection) to print the coordinates of all points in the current selection.
+
+### Usage
+
+```lua
+stringX.printPoint(point)
+```
+
+### Arguments
+
+The [`Point`](https://www.aseprite.org/api/point#point) to get the coordinates of.
 
 ### Example
 ```lua
-stringX.printPoint(Point(0,0)) -- prints "0,0"
+stringX.printPoint(Point(0,0))
+-- prints "0,0"
 ```
 ```lua
-selectionX.iterateSelection(stringX.printPoint) -- prints the coordinates of all points in the selection
+selectionX.iterateSelection(stringX.printPoint)
+-- prints the coordinates of all points in the selection
 ```
 
 
@@ -138,9 +231,20 @@ selectionX.iterateSelection(stringX.printPoint) -- prints the coordinates of all
 ## indent
 Returns a string of spaces with the passed length.
 
+### Usage
+
+```lua
+stringX.indent(size)
+```
+
+### Arguments
+
+The number of spaces to return.
+
 ### Example
 ```lua
-print(stringX.indent(4)) -- prints "    "
+print(stringX.indent(4))
+-- prints "    "
 ```
 
 
@@ -149,19 +253,33 @@ print(stringX.indent(4)) -- prints "    "
 ## isNilOrWhiteSpace
 Returns true if the passed parameter is a string that is either nil or only contains whitespace.
 
+### Usage
+
+```lua
+stringX.isNilOrWhiteSpace(s)
+```
+
+### Arguments
+
+A string value, or expression that evaluates to a string.
+
 ### Example
 ```lua
-print(toString(stringX.isNilOrWhiteSpace("")))   -- prints "true"
+print(toString(stringX.isNilOrWhiteSpace("")))
+-- prints "true"
 ```
 ```lua
-print(toString(stringX.isNilOrWhiteSpace(" ")))  -- prints "true"
+print(toString(stringX.isNilOrWhiteSpace(" ")))
+-- prints "true"
 ```
 ```lua
-print(toString(stringX.isNilOrWhiteSpace("hi"))) -- prints "false"
+print(toString(stringX.isNilOrWhiteSpace("hi")))
+-- prints "false"
 ```
 ```lua
 local text = nil
-print(toString(stringX.isNilOrWhiteSpace(text))) -- prints "true"
+print(toString(stringX.isNilOrWhiteSpace(text)))
+-- prints "true"
 ```
 
 
@@ -170,7 +288,18 @@ print(toString(stringX.isNilOrWhiteSpace(text))) -- prints "true"
 ## trim
 Returns the passed string with all whitespace removed from the start and end.
 
+### Usage
+
+```lua
+stringX.trim(s)
+```
+
+### Arguments
+
+A string value, or expression that evaluates to a string.
+
 ### Example
 ```lua
-print(stringX.trim(" hello   there   "))   -- prints "hello   there"
+print(stringX.trim(" hello   there   "))
+-- prints "hello   there"
 ```

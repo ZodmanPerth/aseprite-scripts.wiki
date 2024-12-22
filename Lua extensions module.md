@@ -1,4 +1,4 @@
-This module contains helper functions that extend the available Lua functions for use in Aseprite scripts.  
+Helper functions that extend the available Lua functions for use in Aseprite scripts.  
 
 
 
@@ -14,9 +14,10 @@ If the value is already on or in the range, the same value is returned.
 
 ### Usage
 ```lua
-luaX.clamp(value, min, max)
+local value = luaX.clamp(value, min, max)
 ```
 
+### Arguments
 | Argument | Description                                        |
 | -------- | -------------------------------------------------- |
 | value    | the value to clamp                                 |
@@ -39,15 +40,15 @@ Returns one of two values depending on the boolean value of a condition.
 
 ### Usage 
 ```lua
-luaX.ternary(condition, trueValue, falseValue)
+local value = luaX.ternary(condition, trueValue, falseValue)
 ```
 
+### Arguments
 | Argument   | Description                                                   |
 | ---------- | ------------------------------------------------------------- |
 | condition  | an expression that evaluates to `true` or `false`             |
 | trueValue  | the value to return when the `condition` evaluates to `true`  |
 | falseValue | the value to return when the `condition` evaluates to `false` |
-
 
 > &nbsp;  
 > WARNING   
