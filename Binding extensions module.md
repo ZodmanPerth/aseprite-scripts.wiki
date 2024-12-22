@@ -53,7 +53,7 @@ dialog:canvas {
 Creates a binding between a slider and number text box on a dialog.  Returns a result table.  
 
 When defining the slider on the Dialog, hook the [`onchange`](https://www.aseprite.org/api/dialog#dialogslider) event to `onSliderChange` in the result table.  
-When defining the number text box on the Dialog, hook the [`onchange`]https://www.aseprite.org/api/dialog#dialognumber) event to `onNumberChange` in the result table.
+When defining the number text box on the Dialog, hook the [`onchange`](https://www.aseprite.org/api/dialog#dialognumber) event to `onNumberChange` in the result table.
 
 ### Usage
 
