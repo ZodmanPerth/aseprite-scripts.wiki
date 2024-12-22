@@ -234,7 +234,7 @@ customWidgets.getDialogData()
 <br></br>
 ## getRGBAToggleState
 
-The default toggle state of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
+The default toggle state of an RGBA widget.  Can be used to create custom configuration for an RGBA widget.
 
 ### Usage
 
@@ -247,7 +247,7 @@ local defaultRgbaToggleState = customWidgets.getRGBAToggleState()
 <br></br>
 ## getRGBAToggleText
 
-The default text of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
+The default text of an RGBA widget.  Can be used to create custom configuration for an RGBA widget.
 
 ### Usage
 
@@ -259,7 +259,7 @@ local defaultRgbaToggleText = customWidgets.getRGBAToggleText()
 
 <br></br>
 ## getRGBATooltipText
-The default tooltip text of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
+The default tooltip text of an RGBA widget.  Can be used to create custom configuration for an RGBA widget.
 
 ### Usage
 
