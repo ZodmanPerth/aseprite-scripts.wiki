@@ -18,7 +18,7 @@ You can use the [`dialogBinding`](https://github.com/ZodmanPerth/aseprite-script
 Add widgets to the canvas using the `add..` functions.  Each has their own parameters.
 
 `dialog.data` has an issue that prevents adding the state of custom widgets to it in a usable manner
-(see [Issue #4707](https://github.com/aseprite/aseprite/issues/4707) for issue description).
+(see [Aseprite issue #4707](https://github.com/aseprite/aseprite/issues/4707) for issue description).
 To get `dialog.data` that includes the data from this module, call `getDialogData`.
 
 
@@ -213,7 +213,7 @@ Apart from the functions that create widgets above, this module provides additio
 
 Gets the extended data of the dialog including the data for custom widgets.  
 `dialog.data` has an issue that prevents it to be used for this purpose with custom widgets.  
-See [Aseprite issue 4707](https://github.com/aseprite/aseprite/issues/4707).
+See [Aseprite issue #4707](https://github.com/aseprite/aseprite/issues/4707).
 
 ### Usage
 

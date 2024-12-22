@@ -1,5 +1,3 @@
-# Binding Extensions Module
-
 Contains functions for binding two UI controls together in Aseprite scripts.  
 These binding functions ensure pairs of controls stay in sync without polluting the main script, keeping the code clean and easy to read.
 
@@ -26,7 +24,7 @@ The functions provided by this module are listed below.
 ## dialogBinding
 
 Creates a binding between a canvas and a dialog and returns a result table.
-When defining the canvas containing the customWidgets, hook the canvas events to the functions in the result table.
+When defining the canvas containing the customWidgets, hook the [canvas events](https://www.aseprite.org/api/dialog#dialogcanvas) to the functions in the result table.
 
 ### Usage
 
@@ -54,8 +52,8 @@ dialog:canvas {
 
 Creates a binding between a slider and number text box on a dialog.  Returns a result table.  
 
-When defining the slider on the Dialog, hook the `onchange` event to `onSliderChange` in the result table.  
-When defining the number text box on the Dialog, hook the `onchange` event to `onNumberChange` in the result table.
+When defining the slider on the Dialog, hook the [`onchange`](https://www.aseprite.org/api/dialog#dialogslider) event to `onSliderChange` in the result table.  
+When defining the number text box on the Dialog, hook the [`onchange`]https://www.aseprite.org/api/dialog#dialognumber) event to `onNumberChange` in the result table.
 
 ### Usage
 
