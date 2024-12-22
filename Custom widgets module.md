@@ -5,13 +5,12 @@ All widgets can have custom names.  In most cases the name is optional - if you 
 # Assumptions
 
 * expects a global Dialog `dialog` to be defined.
-* expects the custom widgets module `customWidgets` to be defined.
 
 
 <br></br>
 # Usage
 
-Widgets are painted on a custom canvas on the dialog.  You must consume the `onPaint`, `onMouseMove`, `onMouseDown`, and `onMouseUp` events of the canvas and call the corresponding functions on this module.
+Widgets are painted on a custom canvas on the dialog.  You must consume the [`onPaint`](https://www.aseprite.org/api/dialog#dialogcanvas), [`onMouseMove`](https://www.aseprite.org/api/dialog#dialogcanvas), [`onMouseDown`](https://www.aseprite.org/api/dialog#dialogcanvas), and [`onMouseUp`](https://www.aseprite.org/api/dialog#dialogcanvas) events of the canvas and call the corresponding functions on this module.
 You can use the [`dialogBinding`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module#dialogbinding) function of the [binding extensions](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module) module to bind these events for you.
 
 
@@ -19,7 +18,7 @@ Add widgets to the canvas using the `add..` functions.  Each has their own param
 
 `dialog.data` has an issue that prevents adding the state of custom widgets to it in a usable manner
 (see [Aseprite issue #4707](https://github.com/aseprite/aseprite/issues/4707) for issue description).
-To get `dialog.data` that includes the data from this module, call `getDialogData`.
+To get `dialog.data` that includes the data from this module, call [`getDialogData`](#getdialogdata).
 
 
 
