@@ -63,9 +63,9 @@ customWidgets.addLabel("my label", 10, 20, "myLabel")
 
 Adds a button with defined text, width,  and height at a position on the canvas.  Returns a state table.  
 Can be a normal button or a toggle button.  
-Can define tooltip(s) to display when the user hovers over the button.  
+Can define tooltips to display when the user hovers over the button.  
 Toggle buttons can have 2 tooltips (one for each toggle state).  
-Can set the `onClick` function.  
+Can set the [`onClick`](https://www.aseprite.org/api/dialog#dialogbutton) function.  
 
 ### Usage
 ```lua
@@ -75,21 +75,19 @@ customWidgets.addButton(args)
 ### Arguments
 
 `args` is a table with the following properties:
-| Argument    | Description                                                                                                |
-| ----------- | ---------------------------------------------------------------------------------------------------------- |
-| buttonType  | The type of button. _`["button","toggle"]`_                                                                |
-| toggled     | The value of a toggle button _`[true, false]`_                                                             |
-| text        | The text on the button.                                                                                    |
-|             | For toggle buttons, can be a string or a table _`{ "toggle off text", "toggle on text" }`_                 |
-| x           | The x position of the button on the canvas                                                                 |
-| y           | The y position of the button on the canvas                                                                 |
-| width       | The width of the button                                                                                    |
-| height      | The height of the button                                                                                   |
-| tooltipText | The text of a tooltip on the button                                                                        |
-|             | For toggle buttons, can be a string or a table _`{ "toggle off tooltip text", "toggle on tooltip text" }`_ |
-| parentName  | The name of the parent control (if there is one)                                                           |
-| name        | The name of the button                                                                                     |
-| onclick     | The function to call when the button is clicked                                                            |
+| Argument                                                      | Description                                                                                                                                        |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| buttonType                                                    | The type of button. _`["button","toggle"]`_                                                                                                        |
+| toggled                                                       | The value of a toggle button _`[true, false]`_                                                                                                     |
+| text                                                          | The text on the button.<br>For toggle buttons, can be a string or a table _`{ "toggle off text", "toggle on text" }`_                              |
+| x                                                             | The x position of the button on the canvas                                                                                                         |
+| y                                                             | The y position of the button on the canvas                                                                                                         |
+| width                                                         | The width of the button                                                                                                                            |
+| height                                                        | The height of the button                                                                                                                           |
+| tooltipText                                                   | The text of a tooltip on the button.<br>For toggle buttons, can be a string or a table _`{ "toggle off tooltip text", "toggle on tooltip text" }`_ |
+| parentName                                                    | The name of the parent control (if there is one)                                                                                                   |
+| name                                                          | The name of the button                                                                                                                             |
+| [`onClick`](https://www.aseprite.org/api/dialog#dialogbutton) | The function to call when the button is clicked                                                                                                    |
 
 ### Examples
 
@@ -132,7 +130,7 @@ local toggleButton =  addButton
 ### addRGBAWidget()
 
 Adds a cluster of 4 toggle buttons labelled "R", "G", "B", and "A" with an "operation" toggle
-button underneath.  Toggle state, tooltips, and text on toggle buttons can be preconfigured - use the
+button underneath.  Text, tooltips, and the initial toggle state of toggle buttons can be preconfigured - use the
 functions [`getRGBAToggleState()`](#getrgbatogglestate), [`getRGBATooltipText()`](#getrgbatooltiptext), and [`getRGBAToggleText()`](#getrgbatoggletext) to get the default values that can be adjusted and passed into the function.
 
 ### Usage
@@ -143,16 +141,14 @@ customWidgets.addRGBAWidget(name, x, y, toggleState, toggleText, tooltipText)
 
 ### Arguments
 
-| Argument    | Description                                                                           |
-| ----------- | ------------------------------------------------------------------------------------- |
-| name        | The name of the RGBA control                                                          |
-| x           | The x position of the button on the canvas                                            |
-| y           | The y position of the button on the canvas                                            |
-| toggleState | A table of boolean values for the RGBA button state keyed with "r", "g", "b", and "a" |
-| toggleText  | A table of strings or tables for the text on the toggle buttons keyed with            |
-|             | "r", "g", "b", "a", and "operations".                                                 |
-|             | e.g. _`{ "toggle off text", "toggle on text" }`_                                      |
-| tooltipText | The text of a tooltip on the button                                                   |
+| Argument    | Description                                                                                                                                                          |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name        | The name of the RGBA control                                                                                                                                         |
+| x           | The x position of the button on the canvas                                                                                                                           |
+| y           | The y position of the button on the canvas                                                                                                                           |
+| toggleState | A table of boolean values for the RGBA widget state keyed with "r", "g", "b", and "a"                                                                                |
+| toggleText  | A table of strings or tables for the text on the toggle buttons keyed with "r", "g", "b", "a", and "operations".<br>e.g. _`{ "toggle off text", "toggle on text" }`_ |
+| tooltipText | The text of a tooltip on the button                                                                                                                                  |
 
 ### Example
 ```lua
@@ -179,11 +175,23 @@ local rgba = customWidgets.addRGBAWidget(rgbaWidgetName, 49, 15, rgbaToggleState
 
 ### addTooltip()
 
+> &nbsp;  
+> Tooltips are currently only configurable as part of custom widgets.  
+> &nbsp;  
+
 A tooltip to display over custom widgets.  Only one tooltip can be displayed at a time.  
-Tooltips are currently only configurable as part of custom widgets.  
 A triangular notch on the tooltip is shown in the horizontal center pointing down.  
 The body of the tooltip will be moved horizontally to ensure the whole tooltip fits on the canvas if possible.
 The tooltip will hide once the mouse moves off the control, or after a short period of time.
+
+> &nbsp;  
+> To ensure the tooltip with the largest width can be displayed, configure the canvas to a minimum width.  
+> &nbsp;  
+
+> &nbsp;  
+> To ensure the tooltip can appear above your widget, configure the canvas to a minimum height and allow sufficient
+> space above your widgets on the canvas.  
+> &nbsp;  
 
 ### Usage
 
@@ -226,12 +234,12 @@ customWidgets.getDialogData()
 <br></br>
 ## getRGBAToggleState
 
-The default toggle state of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
+The default toggle state of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
 
 ### Usage
 
 ```lua
-customWidgets.getRGBAToggleState()
+local defaultRgbaToggleState = customWidgets.getRGBAToggleState()
 ```
 
 
@@ -239,24 +247,24 @@ customWidgets.getRGBAToggleState()
 <br></br>
 ## getRGBAToggleText
 
-The default text of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
+The default text of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
 
 ### Usage
 
 ```lua
-customWidgets.getRGBAToggleText()
+local defaultRgbaToggleText = customWidgets.getRGBAToggleText()
 ```
 
 
 
 <br></br>
 ## getRGBATooltipText
-The default tooltip text of an RGBA widget.  Can be used to create custom configuration to an RGBA button.
+The default tooltip text of an RGBA widget.  Can be used to create custom configuration to an RGBA widget.
 
 ### Usage
 
 ```lua
-customWidgets.getRGBATooltipText()
+local defaultRgbaTooltipText = customWidgets.getRGBATooltipText()
 ```
 
 
@@ -273,7 +281,7 @@ These event handlers must be called from the corresponding event handlers for th
 
 <br></br>
 ## onPaint
-Call this from the onPaint event of the canvas that consumes custom widgets.
+Call this from the [`onPaint`](https://www.aseprite.org/api/dialog#dialogcanvas) event of the canvas that consumes custom widgets.
 
 ### Usage
 ```lua
@@ -301,7 +309,7 @@ dialog:canvas {
 
 <br></br>
 ## onMouseMove
-Call this from the onMouseMove event of the canvas that consumes custom widgets.
+Call this from the [`onMouseMove`](https://www.aseprite.org/api/dialog#dialogcanvas) event of the canvas that consumes custom widgets.
 
 ### Usage
 ```lua
@@ -322,7 +330,7 @@ dialog:canvas {
 
 <br></br>
 ## onMouseDown
-Call this from the onMouseDown event of the canvas that consumes custom widgets.
+Call this from the [`onMouseDown`](https://www.aseprite.org/api/dialog#dialogcanvas) event of the canvas that consumes custom widgets.
 
 ### Usage
 ```lua
@@ -343,7 +351,7 @@ dialog:canvas {
 
 <br></br>
 ## onMouseUp
-Call this from the onMouseUp event of the canvas that consumes custom widgets.
+Call this from the [`onMouseUp`](https://www.aseprite.org/api/dialog#dialogcanvas) event of the canvas that consumes custom widgets.
 
 ### Usage
 ```lua
