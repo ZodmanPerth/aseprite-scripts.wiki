@@ -29,7 +29,8 @@ local value = luaX.clamp(value, min, max)
 print(luaX.clamp(-5, 1, 5)) -- prints "1"
 print(luaX.clamp(15, 1, 5)) -- prints "5"
 print(luaX.clamp( 1, 1, 5)) -- prints "1"
-print(luaX.clamp( 3, 1, 5)) -- prints "3"
+print(luaX.clamp( 5, 1, 5)) -- prints "5"
+print(luaX.clamp( 2, 1, 5)) -- prints "2"
 ```
 
 
@@ -53,7 +54,8 @@ local value = luaX.ternary(condition, trueValue, falseValue)
 > &nbsp;  
 > WARNING   
 > When providing expressions as the `trueValue` or `falseValue`, be aware that both will be evaluated regardless
-> of the value of the `condition`.  This will have negative performance impacts on your code.  
+> of the value of the `condition`.  This may cause negative performance impacts on your code.  Be aware of this 
+> when calling with expressions that are costly to calculate.  
 > &nbsp;  
 
 ### Example
