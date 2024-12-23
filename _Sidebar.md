@@ -71,7 +71,7 @@
 * [getRGBATooltipText](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module#getrgbatooltiptext)
 * [indent](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#indent)
 * [isNilOrWhiteSpace](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#isnilorwhitespace)
-* [iterateSelection](https://github.com/ZodmanPerth/aseprite-scripts/wiki/)
+* [iterateSelection](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Selection-extensions-module#iterateSelection)
 * [printPoint](https://github.com/ZodmanPerth/aseprite-scripts/wiki/String-extensions-module#printpoint)
 * [sliderNumberBinding](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Binding-extensions-module#slidernumberbinding)
 * [ternary](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Lua-extensions-module#ternary)
