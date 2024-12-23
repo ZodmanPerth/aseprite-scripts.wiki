@@ -13,7 +13,7 @@ The functions provided by this module are listed below.
 <br></br>
 ## iterateSelection
 
-Iterates the points of the selection and calls the passed `doWorkOnPoint` with each point.
+Iterates the points of the selection and calls the passed `doWorkOnPoint` function with each point.
 
 ### Usage
 
@@ -23,9 +23,7 @@ selectionX.iterateSelection(doWorkOnPoint)
 
 ### Arguments
 
-| Argument      | Description                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| doWorkOnPoint | A function that takes a [`Point`](https://www.aseprite.org/api/point#point) as a parameter and executes on every point of the sprite selection |
+`doWorkOnPoint` is a  function that takes a [`Point`](https://www.aseprite.org/api/point#point) as a parameter and is executed on every point of the [`Sprite.selection`](https://www.aseprite.org/api/sprite#spriteselection).
 
 ### Example
 

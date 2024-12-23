@@ -26,10 +26,10 @@ local value = luaX.clamp(value, min, max)
 
 ### Examples
 ```lua
-print(luaX.clamp(-5,1,5)) -- prints "1"
-print(luaX.clamp(15,1,5)) -- prints "5"
-print(luaX.clamp( 1,1,5)) -- prints "1"
-print(luaX.clamp( 3,1,5)) -- prints "3"
+print(luaX.clamp(-5, 1, 5)) -- prints "1"
+print(luaX.clamp(15, 1, 5)) -- prints "5"
+print(luaX.clamp( 1, 1, 5)) -- prints "1"
+print(luaX.clamp( 3, 1, 5)) -- prints "3"
 ```
 
 
