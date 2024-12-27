@@ -175,7 +175,7 @@ local rgba = customWidgets.addRGBAWidget(rgbaWidgetName, 49, 15, rgbaToggleState
 
 ### addTooltip()
 
-> [!INFO]  
+> [!IMPORTANT]  
 > Tooltips are currently only configurable as part of custom widgets.  
 > &nbsp;  
 
@@ -184,10 +184,10 @@ A triangular notch on the tooltip is shown in the horizontal center pointing dow
 The body of the tooltip will be moved horizontally to ensure the whole tooltip fits on the canvas if possible.
 The tooltip will hide once the mouse moves off the control, or after a short period of time.
 
-> [!INFO]  
+> [!TIP]  
 > To ensure the tooltip with the largest width can be displayed, configure the canvas to a minimum width.  
 
-> [!INFO]  
+> [!TIP]  
 > To ensure the tooltip can appear above your widget, configure the canvas to a minimum height and allow sufficient
 > space above your widgets on the canvas.  
 
