@@ -177,7 +177,6 @@ local rgba = customWidgets.addRGBAWidget(rgbaWidgetName, 49, 15, rgbaToggleState
 
 > [!IMPORTANT]  
 > Tooltips are currently only configurable as part of custom widgets.  
-> &nbsp;  
 
 A tooltip to display over custom widgets.  Only one tooltip can be displayed at a time.  
 A triangular notch on the tooltip is shown in the horizontal center pointing down.  
