@@ -94,6 +94,39 @@ local dialogData = customWidgets.getDialogData()
 print(stringX.dumpTable(dialogData))
 ```
 
+### Sample Output
+
+The following shows some sample output of the [`Custom widgets module`](https://github.com/ZodmanPerth/aseprite-scripts/wiki/Custom-widgets-module) using `dumpTable`.  
+In this case:
+* the value of the `Ok` button is `true` so the dialog was applied
+* the value of the `operation` button is `true`, so an adjustment of 111 (taken from the `relativeSlider`) was applied
+* the value of the `r` and `g` buttons are `true`, so the red and green channels of the selection were affected
+
+```lua
+{
+ [ "absoluteSlider" ] = 183,
+ [ "Ok" ] = true,
+ [ "number" ] = 111,
+ [ "customLabels" ] = 
+ {
+  [ "label2" ] =  "channel:",
+  [ "label1" ] =  "set/adjust channel value",
+  [ "label3" ] =  "operation:",
+ },
+ [ "rgba" ] = 
+ {
+  [ "r" ] = true,
+  [ "operation" ] = true,
+  [ "g" ] = true,
+  [ "b" ] = false,
+  [ "a" ] = false,
+ },
+ [ "relativeSlider" ] = 111,
+ [ "ignoreTransparent" ] = true,
+}
+```
+
+
 
 
 <br></br>
