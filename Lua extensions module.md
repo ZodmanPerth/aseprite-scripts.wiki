@@ -51,13 +51,10 @@ local value = luaX.ternary(condition, trueValue, falseValue)
 | trueValue  | the value to return when the `condition` evaluates to `true`  |
 | falseValue | the value to return when the `condition` evaluates to `false` |
 
-<br></br>
 > [!WARNING]  
 > When providing expressions as the `trueValue` or `falseValue`, be aware that both will be evaluated regardless
 > of the value of the `condition`.  This may cause negative performance impacts on your code.  Be aware of this 
 > when calling with expressions that are costly to calculate.  
-
-<br></br>
 
 ### Example
 ```lua
